@@ -1,0 +1,45 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "TradeArena API",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/API/bin/Debug/net10.0/API.dll",
+            "cwd": "${workspaceFolder}/API",
+            "args": ["--urls", "http://localhost:5154"],
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            },
+            "presentation": {
+                "hidden": true
+            }
+        },
+        {
+            "name": "TradeArena View",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/View/bin/Debug/net10.0/View.dll",
+            "cwd": "${workspaceFolder}/View",
+            "args": ["--urls", "http://localhost:5153"],
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            },
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+            },
+            "presentation": {
+                "hidden": true
+            }
+        }
+    ],
+    "compounds": [
+        {
+            "name": "TradeArena",
+            "configurations": ["TradeArena API", "TradeArena View"],
+            "preLaunchTask": "Build solution",
+            "stopAll": true
+        }
+    ]
+}

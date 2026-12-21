@@ -1,0 +1,476 @@
+.practice-guide {
+    --guide-header-height: 79px;
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.47;
+}
+
+.practice-guide, .practice-guide * {
+    box-sizing: border-box;
+}
+
+.practice-guide :is(h1, h2, h3, h4, p, figure, dl, dd, ul, ol) {
+    margin: 0;
+}
+
+.practice-guide a:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 3px;
+}
+
+.guide-header {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: flex;
+    min-height: var(--guide-header-height);
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px clamp(16px, 3.1vw, 44px);
+    border-bottom: 1px solid var(--divider);
+    background: var(--workspace);
+}
+
+.guide-layout {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+}
+
+.guide-sidebar {
+    position: sticky;
+    top: var(--guide-header-height);
+    align-self: start;
+    min-height: calc(100dvh - var(--guide-header-height));
+    padding: 32px 23px;
+    border-right: 1px solid var(--divider);
+    background: var(--panel);
+}
+
+.guide-sidebar h2 {
+    margin-bottom: 14px;
+    color: white;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 28px;
+}
+
+.guide-sidebar ul, .practice-steps, .guide-sources {
+    display: grid;
+    padding: 0;
+    list-style: none;
+}
+
+.guide-sidebar ul {
+    gap: 4px;
+}
+
+.guide-sidebar a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: var(--secondary-text);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) {
+    .guide-sidebar a:hover {
+        background-color: var(--workspace);
+        color: var(--primary-text);
+    }
+}
+
+.guide-sidebar a:active {
+    transform: scale(.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .guide-sidebar a {
+        transition: none;
+    }
+
+    .guide-sidebar a:active {
+        transform: none;
+    }
+}
+
+.guide-article {
+    display: grid;
+    width: min(100%, 1175px);
+    gap: 34px;
+    margin-inline: auto;
+    padding: 38px clamp(20px, 3.62vw, 52px);
+    color: var(--secondary-text);
+}
+
+.guide-article section {
+    min-width: 0;
+    scroll-margin-top: calc(var(--guide-header-height) + 14px);
+}
+
+.guide-section {
+    display: grid;
+    gap: 19px;
+    padding-top: 19px;
+    border-top: 1px solid var(--divider);
+}
+
+.guide-section h2 {
+    color: white;
+    font-size: clamp(27px, 3.2vw, 36px);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -.02em;
+}
+
+.guide-lead {
+    font-size: 18px;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.guide-card {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    gap: 12px;
+    padding: 20px 24px;
+    border: 1px solid var(--divider);
+    border-radius: var(--panel-radius);
+    background: var(--panel);
+}
+
+.guide-card :is(h3, figcaption) {
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.47;
+}
+
+.guide-card.inset, .balance-tile {
+    background: var(--workspace);
+}
+
+.guide-cover {
+    grid-template-columns: minmax(0, 555px) minmax(0, 405px);
+    align-items: center;
+    justify-content: space-between;
+    gap: 26px;
+    padding: 30px;
+}
+
+.guide-intro {
+    display: grid;
+    gap: 15px;
+    justify-items: start;
+}
+
+.guide-intro h1 {
+    color: white;
+    font-size: clamp(35px, 4.2vw, 60px);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -.04em;
+}
+
+.guide-intro p {
+    font-size: 19px;
+    line-height: 28px;
+}
+
+.guide-purchase {
+    gap: 14px;
+    padding: 19px 20px;
+}
+
+.guide-purchase figcaption {
+    font-size: 16px;
+}
+
+.purchase-balances {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.purchase-balances dt, .journal-fields dt {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+.purchase-balances dd, .journal-fields dd {
+    color: white;
+    font-size: clamp(19px, 2.25vw, 26px);
+    font-weight: 600;
+}
+
+.starting-cash {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--divider);
+}
+
+.starting-cash dd {
+    font-size: 23px;
+}
+
+.balance-tile {
+    display: grid;
+    gap: 3px;
+    padding: 12px 14px;
+    border: 1px solid var(--divider);
+    border-radius: var(--panel-radius);
+}
+
+.guide-note {
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.cost-breakdown, .comparison-series {
+    display: grid;
+}
+
+.cost-breakdown > div, .comparison-series > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 4px 12px;
+}
+
+.cost-breakdown > div {
+    padding-block: 10px;
+}
+
+.cost-breakdown > div:first-child {
+    padding-top: 0;
+}
+
+.cost-breakdown > div + div {
+    border-top: 1px solid var(--divider);
+}
+
+.cost-breakdown dt, .cost-amount {
+    color: white;
+    font-weight: 600;
+}
+
+.cost-description {
+    grid-column: 1 / -1;
+    font-size: 14px;
+}
+
+.cost-total .cost-amount {
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.cost-example {
+    grid-template-columns: minmax(0, 518fr) minmax(0, 535fr);
+}
+
+.cost-equation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    color: white;
+    font-size: clamp(18px, 2.2vw, 25px);
+    font-weight: 600;
+}
+
+.cost-equation span {
+    white-space: nowrap;
+}
+
+.monthly-cost {
+    display: grid;
+    gap: 9px;
+    padding-top: 12px;
+    border-top: 1px solid var(--divider);
+}
+
+.monthly-cost h4 {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.monthly-cost p:not(.guide-figure) {
+    font-size: 15px;
+}
+
+.guide-figure {
+    color: white;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 42px;
+}
+
+.practice-guide .gain, .practice-tip {
+    color: var(--mint);
+}
+
+.practice-guide .loss {
+    color: var(--loss);
+}
+
+.comparison-series {
+    gap: 12px;
+    color: var(--primary-text);
+    font-size: 14px;
+}
+
+.comparison-series dd {
+    font-weight: 600;
+}
+
+.comparison-track {
+    grid-column: 1 / -1;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--divider);
+}
+
+.comparison-track span {
+    display: block;
+    width: calc(var(--bar-value) * 100% / 240);
+    height: 100%;
+    border-radius: inherit;
+    background: currentColor;
+}
+
+.comparison-series .comparison-total {
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--divider);
+}
+
+.practice-steps {
+    counter-reset: practice-step;
+}
+
+.practice-steps li {
+    gap: 8px;
+    padding: 18px 22px;
+    counter-increment: practice-step;
+}
+
+.practice-steps li::before {
+    color: var(--mint);
+    content: counter(practice-step, decimal-leading-zero);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.journal-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.journal-fields div {
+    display: grid;
+    gap: 4px;
+}
+
+.practice-tip {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.guide-sources {
+    gap: 12px;
+    font-size: 15px;
+}
+
+.guide-sources li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 13px;
+}
+
+.guide-sources a {
+    color: var(--mint);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 1120px) {
+    .guide-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .guide-cover {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .guide-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .guide-sidebar {
+        position: static;
+        min-height: 0;
+        padding: 18px clamp(20px, 3.62vw, 52px);
+        border-right: 0;
+        border-bottom: 1px solid var(--divider);
+    }
+
+    .guide-sidebar ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .practice-guide {
+        --guide-header-height: 68px;
+    }
+
+    .guide-header .wordmark {
+        gap: 6px;
+        font-size: 19px;
+    }
+
+    .guide-header .outlined-action {
+        min-height: 40px;
+        padding-inline: 10px;
+        font-size: 13px;
+    }
+
+    .guide-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .guide-article {
+        gap: 26px;
+        padding-block: 24px 36px;
+    }
+
+    .guide-card {
+        padding: 18px 16px;
+    }
+
+    .guide-intro p {
+        font-size: 17px;
+        line-height: 25px;
+    }
+
+    .guide-cover {
+        gap: 20px;
+    }
+}

@@ -1,0 +1,63 @@
+@using System.Globalization
+
+<section class="portfolio" aria-label="Practice portfolio chart" data-portfolio>
+    <div class="portfolio-total">
+        <p data-balance-day>Your total money · Day @InitialDay.Day</p>
+        <strong data-balance>@InitialDay.Balance</strong>
+        <p class="portfolio-change" data-balance-change>@InitialDay.Change</p>
+    </div>
+
+    <div class="timeline">
+        <svg class="chart-plot" viewBox="0 0 572 193.133" width="572" height="193.133" aria-hidden="true" data-chart-plot>
+            <image href="@Assets["landing/portfolio-chart.svg"]" width="572" height="193.133" />
+            <g transform="translate(572 18.499)" data-chart-marker>
+                <image href="@Assets["landing/chart-glow.svg"]" width="86" height="54" x="-43" y="-27" />
+                <line class="chart-guide" x1="0" x2="0" y1="-18.499" y2="174.634" />
+                <image href="@Assets["landing/chart-marker.svg"]" width="14" height="14" x="-7" y="-7" />
+            </g>
+        </svg>
+        <div class="chart-days" role="group" aria-label="Select a chart date">
+            @foreach (var day in Days)
+            {
+                <button class="chart-day" type="button" aria-pressed="@(day == InitialDay ? "true" : "false")"
+                        style="@DayPosition(day.X)"
+                        data-chart-day="@day.Day" data-chart-x="@Format(day.X)" data-chart-balance="@day.Balance"
+                        data-chart-change="@day.Change" data-chart-cash="@day.Cash" data-chart-invested="@day.Invested">
+                    Day @day.Day
+                </button>
+            }
+        </div>
+    </div>
+
+    <dl class="portfolio-details">
+        <div>
+            <dt>Money to invest</dt>
+            <dd data-chart-cash-value>@InitialDay.Cash</dd>
+        </div>
+        <div>
+            <dt>Money invested</dt>
+            <dd data-chart-invested-value>@InitialDay.Invested</dd>
+        </div>
+    </dl>
+    <span class="visually-hidden" aria-live="polite" data-chart-announcement></span>
+</section>
+
+@code {
+    private static readonly PortfolioDay[] Days =
+    [
+        new(1, 0, "$100,000.00", "Starting balance", "$100,000", "$0"),
+        new(4, 112.476, "$102,700.00", "+$2,700 since you started", "$68,100", "$34,600"),
+        new(7, 253.071, "$104,275.00", "+$4,275 since you started", "$58,350", "$45,925"),
+        new(10, 365.547, "$108,625.00", "+$8,625 since you started", "$49,300", "$59,325"),
+        new(13, 478.023, "$111,950.00", "+$11,950 since you started", "$42,600", "$69,350"),
+        new(15, 572, "$112,450.00", "+$12,450 since you started", "$34,200", "$78,250")
+    ];
+
+    private static PortfolioDay InitialDay => Days[^1];
+
+    private static string Format(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
+
+    private static string DayPosition(double x) => $"--day-position:{Format(x / 572 * 100)}%";
+
+    private sealed record PortfolioDay(int Day, double X, string Balance, string Change, string Cash, string Invested);
+}

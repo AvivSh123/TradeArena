@@ -1,0 +1,95 @@
+@page "/create-account"
+@page "/log-in"
+
+<PageTitle>@FormTitle | TradeArena</PageTitle>
+
+<div class="trade-arena authentication">
+    <img class="authentication-glow" src="@Assets["authentication/glow.svg"]" width="960" height="780" alt="" />
+
+    <header class="authentication-header authentication-width">
+        <a class="wordmark" href="./" data-enhance-nav="false">
+            <img src="@Assets["icons/exchange-mark.svg"]" width="24" height="24" alt="" />
+            TradeArena
+        </a>
+        <a class="authentication-link authentication-home" href="./" data-enhance-nav="false">Back to home</a>
+    </header>
+
+    <main class="authentication-content authentication-width">
+        <section class="authentication-form" aria-labelledby="authentication-title">
+            <div class="authentication-heading">
+                <h1 id="authentication-title">@FormTitle</h1>
+                <p>@(IsRegistration
+                    ? "Start practicing with $100,000 in virtual money."
+                    : "Use the sign-in method you chose at signup.")</p>
+            </div>
+
+            <div class="authentication-methods">
+                <button class="google-action" type="button" disabled title="Google sign-in is unavailable"
+                        aria-describedby="google-availability">
+                    <img src="@Assets["authentication/google-g.png"]" width="20" height="20" alt="" />
+                    @(IsRegistration ? "Continue with Google" : "Sign in with Google")
+                </button>
+                <span class="assistance-text" id="google-availability">Google sign-in is unavailable. Use email to continue.</span>
+                <p class="authentication-divider">@(IsRegistration ? "or sign up with email" : "or log in with email")</p>
+            </div>
+
+            <form class="credentials" method="dialog" data-authentication-preview>
+                <div class="authentication-fields">
+                    @if (IsRegistration)
+                    {
+                        <div class="authentication-field">
+                            <label for="account-name">Name</label>
+                            <input id="account-name" autocomplete="name" placeholder="Your name" required />
+                        </div>
+                    }
+
+                    <div class="authentication-field">
+                        <label for="account-email">Email address</label>
+                        <input id="account-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                    </div>
+
+                    <div class="authentication-field">
+                        <label for="account-password">Password</label>
+                        <input id="account-password" type="password"
+                               autocomplete="@(IsRegistration ? "new-password" : "current-password")"
+                               placeholder="@(IsRegistration ? "Create a password" : "Enter your password")" required />
+                    </div>
+                </div>
+
+                <button class="authentication-submit" type="submit">@(IsRegistration ? "Create account" : "Log in")</button>
+                <p class="preview-message" role="status" hidden>This is a preview. Form entries stay on this page.</p>
+            </form>
+
+            <p class="authentication-switch">
+                @(IsRegistration ? "Already have an account?" : "New to TradeArena?")
+                <a class="authentication-link" href="@(IsRegistration ? "log-in" : "create-account")" data-enhance-nav="false">
+                    @(IsRegistration ? "Log in" : "Create account")
+                </a>
+            </p>
+        </section>
+
+        <aside class="authentication-introduction" aria-labelledby="authentication-intro-title">
+            <div class="introduction-heading">
+                <p>@(IsRegistration ? "After you sign up" : "Welcome back")</p>
+                <h2 id="authentication-intro-title">
+                    <span>@(IsRegistration ? "Your first trade" : "Pick up where")</span>
+                    <span>@(IsRegistration ? "starts here." : "you left off.")</span>
+                </h2>
+            </div>
+            <ol class="authentication-steps" role="list">
+                @foreach (var step in Steps)
+                {
+                    <li>
+                        <span class="step-marker" aria-hidden="true">@step.Number</span>
+                        <div class="step-copy">
+                            <h3>@step.Title</h3>
+                            <p>@step.Description</p>
+                        </div>
+                    </li>
+                }
+            </ol>
+        </aside>
+    </main>
+</div>
+
+<script type="module" src="@Assets["Components/Pages/Authentication.razor.js"]"></script>

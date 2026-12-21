@@ -1,0 +1,252 @@
+@page "/practice-before-you-trade"
+
+<PageTitle>Practice before you trade | TradeArena</PageTitle>
+
+<div class="trade-arena practice-guide" id="page-top" tabindex="-1">
+    <header class="guide-header">
+        <span class="wordmark">
+            <img src="@Assets["icons/exchange-mark.svg"]" width="24" height="24" alt="" />
+            TradeArena
+        </span>
+        <a class="outlined-action" href="./">Back to TradeArena</a>
+    </header>
+
+    <div class="guide-layout">
+        <aside class="guide-sidebar">
+            <nav aria-labelledby="guide-contents">
+                <h2 id="guide-contents">Contents</h2>
+                <ul>
+                    @foreach (var chapter in Chapters)
+                    {
+                        <li><a href="@($"{GuidePath}#{chapter.Id}")">@chapter.Label</a></li>
+                    }
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="guide-article">
+            <section class="guide-cover guide-card guide-grid" id="start" aria-labelledby="guide-title" tabindex="-1">
+                <div class="guide-intro">
+                    <h1 id="guide-title">Practice before<br />you trade</h1>
+                    <p>A trade moves cash into something that can gain or lose value. Practice lets you see what happens to your money before real money is involved.</p>
+                    <a class="outlined-action" href="practice-before-you-trade#trade-costs">See the costs</a>
+                </div>
+                <figure class="guide-purchase guide-card inset">
+                    <figcaption>Buying 10 shares at $100 each</figcaption>
+                    <dl class="purchase-balances">
+                        <div class="starting-cash">
+                            <dt>Starting cash</dt>
+                            <dd>$100,000</dd>
+                        </div>
+                        <div class="balance-tile">
+                            <dt>Cash left</dt>
+                            <dd>$99,000</dd>
+                        </div>
+                        <div class="balance-tile">
+                            <dt>Value in shares</dt>
+                            <dd class="gain">$1,000</dd>
+                        </div>
+                    </dl>
+                    <p class="guide-note">Virtual money · Before trading costs</p>
+                </figure>
+            </section>
+
+            <section class="guide-section" id="trade-costs" aria-labelledby="costs-title" tabindex="-1">
+                <h2 id="costs-title">See what a trade costs</h2>
+                <p class="guide-lead">A trade can move in your favor and still leave you with very little after fees and execution costs.</p>
+                <div class="guide-grid cost-example">
+                    <article class="guide-card">
+                        <h3>One buy and sell of $2,000</h3>
+                        <dl class="cost-breakdown">
+                            <div>
+                                <dt>Fees</dt>
+                                <dd class="cost-amount">$1.60</dd>
+                                <dd class="cost-description">Charges from your broker or exchange.</dd>
+                            </div>
+                            <div>
+                                <dt>Spread</dt>
+                                <dd class="cost-amount">$2.00</dd>
+                                <dd class="cost-description">The gap between the quoted buy and sell prices.</dd>
+                            </div>
+                            <div>
+                                <dt>Extra slippage</dt>
+                                <dd class="cost-amount">$1.00</dd>
+                                <dd class="cost-description">The fill is worse than the price you expected, beyond the spread.</dd>
+                            </div>
+                            <div class="cost-total">
+                                <dt>Total cost</dt>
+                                <dd class="cost-amount gain">$4.60</dd>
+                            </div>
+                        </dl>
+                    </article>
+                    <article class="guide-card">
+                        <h3>What you keep from a $6 gain</h3>
+                        <p class="cost-equation">
+                            <span>$6.00</span>
+                            <span class="loss">− $4.60</span>
+                            <span class="gain">= $1.40</span>
+                        </p>
+                        <p>You need $4.60 in gains just to cover these costs.</p>
+                        <div class="monthly-cost">
+                            <h4>At 40 completed buy-and-sell trades a month</h4>
+                            <p class="guide-figure gain">$184</p>
+                            <p>40 × $4.60 in assumed costs. The cost repeats every time you complete a trade.</p>
+                        </div>
+                        <p class="guide-note">Illustrative costs. Actual spreads, fills and fees vary.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="guide-section" id="win-rate" aria-labelledby="win-rate-title" tabindex="-1">
+                <h2 id="win-rate-title">Win rate is only half the story</h2>
+                <p class="guide-lead">In this example, both traders win six out of ten. The size of their wins and losses leads to very different results.</p>
+                <div class="guide-grid">
+                    @foreach (var comparison in Comparisons)
+                    {
+                        <figure class="guide-card">
+                            <figcaption>@comparison.Label</figcaption>
+                            <p class="guide-note">6 wins out of 10 trades</p>
+                            <dl class="comparison-series">
+                                <div>
+                                    <dt>Total from 6 wins</dt>
+                                    <dd class="gain">@SignedDollars(comparison.Wins)</dd>
+                                    <dd class="comparison-track" aria-hidden="true">
+                                        <span class="gain" style="@($"--bar-value: {comparison.Wins}")"></span>
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt>Total from 4 losses</dt>
+                                    <dd class="loss">@SignedDollars(-comparison.Losses)</dd>
+                                    <dd class="comparison-track" aria-hidden="true">
+                                        <span class="loss" style="@($"--bar-value: {comparison.Losses}")"></span>
+                                    </dd>
+                                </div>
+                                <div class="comparison-total">
+                                    <dt>Result before costs</dt>
+                                    <dd class="guide-figure @(comparison.Net < 0 ? "loss" : "gain")">@SignedDollars(comparison.Net)</dd>
+                                </div>
+                            </dl>
+                        </figure>
+                    }
+                </div>
+                <article class="guide-card">
+                    <h3>Review the decision as well as the result</h3>
+                    <p>A trade can make money even when you break your rules. Write down why you took it, then check whether you followed that plan. A short run of wins gives you very little information about your next trade.</p>
+                </article>
+            </section>
+
+            <section class="guide-section" id="what-to-practice" aria-labelledby="practice-steps-title" tabindex="-1">
+                <h2 id="practice-steps-title">What to practice</h2>
+                <p class="guide-lead">Pick one decision to rehearse. Use the same rules long enough to spot which mistakes keep showing up.</p>
+                <ol class="guide-grid practice-steps" role="list">
+                    @foreach (var step in PracticeSteps)
+                    {
+                        <li class="guide-card">
+                            <h3>@step.Title</h3>
+                            <p>@step.Explanation</p>
+                        </li>
+                    }
+                </ol>
+                <figure class="guide-card">
+                    <figcaption>A journal entry you can learn from</figcaption>
+                    <dl class="journal-fields">
+                        <div>
+                            <dt>Planned fill</dt>
+                            <dd>$100.00</dd>
+                        </div>
+                        <div>
+                            <dt>Simulated fill</dt>
+                            <dd>$100.30</dd>
+                        </div>
+                        <div>
+                            <dt>Extra cost on 10 shares</dt>
+                            <dd class="loss">$3.00</dd>
+                        </div>
+                    </dl>
+                    <p>The order filled 30¢ higher per share. Record the $3 difference so your results reflect the price you actually used.</p>
+                </figure>
+            </section>
+
+            <section class="guide-section" id="simulator-limits" aria-labelledby="limits-title" tabindex="-1">
+                <h2 id="limits-title">Where simulation falls short</h2>
+                <p class="guide-lead">A simulator helps you find mistakes before money is at stake. Two things can still change when an order is real.</p>
+                <div class="guide-grid">
+                    <article class="guide-card">
+                        <h3>Your order may fill at a worse price</h3>
+                        <p>Live prices can move before your order arrives. There may also be too few shares at the quoted price to fill the whole order.</p>
+                        <p class="practice-tip">Try the same trade with a worse fill and see how the result changes.</p>
+                    </article>
+                    <article class="guide-card">
+                        <h3>A real loss can change your decisions</h3>
+                        <p>It can feel harder to close a losing trade when real money is involved. You may be tempted to abandon the exit you planned.</p>
+                        <p class="practice-tip">Decide when to exit before each trade. Track how often you follow that decision.</p>
+                    </article>
+                </div>
+                <p>A good demo result leaves plenty to learn about live fills and how you’ll react. Staying with virtual money is a valid choice.</p>
+            </section>
+
+            <section class="guide-section" id="sources" aria-labelledby="sources-title" tabindex="-1">
+                <h2 id="sources-title">Sources</h2>
+                <p class="guide-lead">Selected studies behind the guide. The worked trades above use illustrative numbers.</p>
+                <article class="guide-card">
+                    <h3>11.4% vs. 17.9% annual returns</h3>
+                    <p>The most active households in a study of 66,465 U.S. brokerage households earned 11.4% a year, compared with 17.9% for the market in 1991–1996. The figures describe that historical sample.</p>
+                </article>
+                <ul class="guide-sources" role="list">
+                    @foreach (var source in Sources)
+                    {
+                        <li>
+                            <a href="@source.Url" target="_blank" rel="noopener">@source.Name</a>
+                            <span>@source.Description</span>
+                        </li>
+                    }
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <BackToTop />
+</div>
+
+@code {
+    private const string GuidePath = "practice-before-you-trade";
+
+    private static readonly (string Id, string Label)[] Chapters =
+    [
+        ("start", "Start here"),
+        ("trade-costs", "The cost of a trade"),
+        ("win-rate", "Why win rate can mislead"),
+        ("what-to-practice", "What to practice"),
+        ("simulator-limits", "Where simulation falls short"),
+        ("sources", "Sources")
+    ];
+
+    private static readonly TradeComparison[] Comparisons =
+    [
+        new("Smaller wins, larger losses", 120, 160),
+        new("Larger wins, smaller losses", 240, 80)
+    ];
+
+    private static readonly (string Title, string Explanation)[] PracticeSteps =
+    [
+        ("Plan the trade", "Write down why you would enter, what would make you exit, and how much you are willing to lose in the exercise."),
+        ("Simulate the order", "Use virtual money and include fees and a realistic fill. Keep the trade in your history even when it goes badly."),
+        ("Review what happened", "Compare the price you planned with the simulated fill. Check your result after costs and whether you followed your rules."),
+        ("Try it in different conditions", "Test the same rules on examples you have not seen. Include quiet and volatile periods before drawing a conclusion.")
+    ];
+
+    private static readonly (string Name, string Description, string Url)[] Sources =
+    [
+        ("Barber and Odean · 2000", "Frequent trading and historical household returns", "https://doi.org/10.1111/0022-1082.00226"),
+        ("Odean · 1998", "Why investors may sell winners and hold losers", "https://doi.org/10.1111/0022-1082.00072"),
+        ("Anginer and colleagues · 2024", "How simulator behavior carried over to live accounts", "https://doi.org/10.1080/15427560.2023.2203496"),
+        ("Kaiser and colleagues · 2022", "How financial education affected knowledge and behavior", "https://www.sciencedirect.com/science/article/abs/pii/S0304405X21004281")
+    ];
+
+    private static string SignedDollars(int value) => $"{(value < 0 ? "−" : "+")}${Math.Abs(value)}";
+
+    private sealed record TradeComparison(string Label, int Wins, int Losses)
+    {
+        public int Net => Wins - Losses;
+    }
+}

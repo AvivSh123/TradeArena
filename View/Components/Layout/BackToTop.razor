@@ -1,0 +1,14 @@
+@inject NavigationManager Navigation
+
+<trade-arena-back-to-top>
+    <a class="back-to-top" href="@Destination" aria-label="Back to top" data-enhance-nav="false" hidden>
+        <span class="back-to-top-icon" aria-hidden="true">
+            <img class="back-to-top-arrow" src="@Assets["icons/arrow-up.svg"]" width="16" height="16" alt="" />
+            <img class="back-to-top-arrow is-pressed" src="@Assets["icons/arrow-up-pressed.svg"]" width="16" height="16" alt="" />
+        </span>
+    </a>
+</trade-arena-back-to-top>
+
+@code {
+    private string Destination => new UriBuilder(Navigation.Uri) { Fragment = "page-top" }.Uri.AbsoluteUri;
+}

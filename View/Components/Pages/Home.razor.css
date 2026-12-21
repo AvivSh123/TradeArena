@@ -1,0 +1,517 @@
+.landing {
+    display: block;
+    min-height: 100vh;
+    overflow-x: clip;
+}
+
+.landing, .landing ::deep * {
+    box-sizing: border-box;
+}
+
+.landing p, .landing h1, .landing h2, .landing h3 {
+    margin: 0;
+}
+
+.content {
+    width: min(100% - 2 * clamp(24px, 6.12vw, 88px), 1264px);
+    margin-inline: auto;
+}
+
+.site-header {
+    display: flex;
+    min-height: 89px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    border-bottom: 1px solid #1c2128;
+}
+
+.site-nav, .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+}
+
+.site-nav {
+    column-gap: 30px;
+}
+
+.site-nav > *, .hero-actions > * {
+    flex-shrink: 0;
+}
+
+.section-link, .text-action, .primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.section-link {
+    min-height: 44px;
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.text-action {
+    min-height: 44px;
+    color: var(--mint);
+    letter-spacing: -.15px;
+}
+
+.section-link:hover, .text-action:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.primary {
+    min-width: 196px;
+    min-height: 54px;
+    padding-inline: 22px;
+    border-radius: var(--panel-radius);
+    background: var(--mint);
+    color: var(--on-mint);
+    letter-spacing: -.15px;
+    transition: transform 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.primary:hover {
+    transform: translateY(-2px);
+    background: #50daa5;
+    box-shadow: 0 5px 16px rgb(52 211 153 / .14);
+}
+
+.primary:active {
+    transform: translateY(3px) scaleY(.94);
+    background: #28b983;
+    box-shadow: none;
+    transition-duration: 100ms;
+}
+
+.header-action {
+    min-width: 162px;
+    min-height: 44px;
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 620px);
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    padding-block: 60px 64px;
+    border-bottom: 1px solid var(--divider);
+}
+
+.hero-glow {
+    position: absolute;
+    z-index: -1;
+    top: -113px;
+    right: -168px;
+    pointer-events: none;
+}
+
+.hero-copy {
+    display: grid;
+    align-content: center;
+    gap: 24px;
+}
+
+.eyebrow {
+    color: var(--mint);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 1.65px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin-top: -9px;
+    color: white;
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: -.052em;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--mint);
+}
+
+.hero-description {
+    color: var(--secondary-text);
+    font-size: 20px;
+    line-height: 31px;
+    letter-spacing: -.15px;
+}
+
+.how-it-works {
+    padding-block: 54px 58px;
+    border-bottom: 1px solid var(--divider);
+    scroll-margin-top: 10px;
+}
+
+.how-it-works h2 {
+    margin-bottom: 28px;
+    color: white;
+    font-size: clamp(30px, 3.2vw, 42px);
+    font-weight: 600;
+    line-height: 1.19;
+    letter-spacing: -.04em;
+}
+
+.practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.practice-card {
+    position: relative;
+    min-width: 0;
+    min-height: 200px;
+    display: grid;
+    padding: 8px;
+    perspective: 1100px;
+}
+
+.practice-face {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 9px;
+    padding: 17px 21px 14px;
+    border: 1px solid var(--divider);
+    border-radius: var(--panel-radius);
+    background: var(--panel);
+    transform: translateZ(var(--depth, 0px)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 215ms cubic-bezier(.22, .68, .24, 1), border-color 145ms ease;
+}
+
+.practice-card[data-pointing] .practice-face {
+    transition: border-color 145ms ease;
+    will-change: transform;
+}
+
+.practice-card[data-expanded="true"] .practice-face {
+    border-color: color-mix(in srgb, var(--mint) 60%, var(--divider));
+}
+
+.practice-face::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(125px at var(--glow-x, 50%) var(--glow-y, 50%),
+        rgb(52 211 153 / .20), rgb(52 211 153 / .10) 44%, transparent);
+    content: "";
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 185ms ease-out;
+}
+
+.practice-card[data-pointing] .practice-face::before {
+    opacity: 1;
+}
+
+.card-glow-boundary {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    max-width: 100%;
+    max-height: 100%;
+    pointer-events: none;
+}
+
+.icon-tile {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    background: var(--workspace);
+}
+
+.practice-copy {
+    display: grid;
+    gap: 4px;
+}
+
+.practice-copy h3 {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -.45px;
+}
+
+.practice-copy p {
+    min-height: 44px;
+    color: var(--secondary-text);
+    font-size: 16px;
+    line-height: 22px;
+}
+
+.example-label {
+    color: var(--mint);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.card-hit-area {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border: 0;
+    border-radius: var(--panel-radius);
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.landing button:focus-visible, .landing a:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 4px;
+}
+
+.why-practice {
+    display: grid;
+    grid-template-columns: minmax(0, 550px) minmax(0, 620px);
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-block: 58px;
+    border-bottom: 1px solid var(--divider);
+    scroll-margin-top: 16px;
+}
+
+.why-practice-copy {
+    display: grid;
+    justify-items: start;
+    gap: 22px;
+}
+
+.why-practice h2 {
+    max-width: 440px;
+    color: white;
+    font-size: clamp(32px, 4vw, 42px);
+    font-weight: 600;
+    line-height: 1.19;
+    letter-spacing: -.04em;
+}
+
+.why-practice-paragraphs {
+    display: grid;
+    gap: 14px;
+    color: var(--secondary-text);
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.trade-outcomes {
+    margin: 0;
+    padding: clamp(16px, 3vw, 28px);
+    border: 1px solid var(--divider);
+    border-radius: var(--panel-radius);
+    background: var(--panel);
+}
+
+.trade-outcomes figcaption {
+    margin-bottom: 20px;
+    color: white;
+    font-size: clamp(22px, 4vw, 28px);
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -.025em;
+}
+
+.trade-purchase, .trade-case {
+    padding: 16px;
+    border: 1px solid var(--divider);
+    border-radius: var(--panel-radius);
+    background: var(--workspace);
+}
+
+.trade-purchase {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-inline: clamp(12px, 2vw, 20px);
+}
+
+.trade-purchase-title {
+    color: white;
+    font-size: clamp(16px, 3vw, 20px);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.trade-purchase-detail {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.trade-starting-value {
+    text-align: end;
+}
+
+.trade-outcomes .trade-value {
+    color: white;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.trade-branches {
+    --branch-inset: calc(25% - 4px);
+    position: relative;
+    height: 34px;
+    background: linear-gradient(var(--divider), var(--divider)) center top / 1px 50% no-repeat;
+}
+
+.trade-branches::after {
+    position: absolute;
+    inset: 50% var(--branch-inset) 0;
+    border-top: 1px solid var(--divider);
+    border-left: 1px solid var(--loss);
+    border-right: 1px solid var(--mint);
+    content: "";
+}
+
+.trade-cases {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.trade-case {
+    display: grid;
+    gap: 5px;
+    padding: clamp(10px, 2vw, 16px);
+    color: var(--secondary-text);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.trade-loss, .trade-gain {
+    font-weight: 600;
+}
+
+.trade-loss {
+    color: var(--loss);
+}
+
+.trade-gain {
+    color: var(--mint);
+}
+
+.closing {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding-block: 27px 34px;
+}
+
+.closing h2 {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 36px;
+    letter-spacing: -.7px;
+}
+
+.closing-action {
+    min-height: 52px;
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+    .practice-copy p {
+        min-height: 66px;
+    }
+}
+
+@media (max-width: 950px) {
+
+    .why-practice {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+        padding-block: 44px;
+    }
+
+    .hero-glow {
+        top: auto;
+        bottom: -150px;
+        right: -185px;
+    }
+}
+
+@media (max-width: 760px) {
+    .site-nav {
+        column-gap: 18px;
+    }
+
+    .practice-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .practice-card {
+        min-height: 0;
+        padding-inline: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-wrap: wrap;
+        padding-block: 14px;
+    }
+}
+
+@media (max-width: 540px) {
+    .closing {
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 9vw, 48px);
+    }
+
+    .hero-description {
+        font-size: 17px;
+        line-height: 26px;
+    }
+
+    .header-action {
+        min-width: 0;
+        min-height: 40px;
+        padding-inline: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .practice-face, .practice-face::before, .practice-card[data-pointing] .practice-face, .primary {
+        transition: none;
+        transform: none;
+    }
+}
