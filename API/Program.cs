@@ -4,7 +4,7 @@ namespace API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +14,14 @@ namespace API
 
             var app = builder.Build();
 
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+            if (string.IsNullOrWhiteSpace(connectionString))
+            {
+                throw new InvalidOperationException("DefaultConnection is missing. Configure the MySQL connection in the API's User Secrets.");
+            }
+
+            await DatabaseInitializer.InitializeAsync(connectionString);
+
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
@@ -22,7 +30,7 @@ namespace API
             app.UseAuthorization();
             app.MapControllers();
 
-            app.Run();
+            await app.RunAsync();
         }
     }
 }
